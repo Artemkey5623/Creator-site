@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сайти для бізнесу</title>
+
+<style>
+body{
+    margin:0;
+    font-family:system-ui, Arial;
+    color:white;
+    background:#050816;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+/* ФОН */
+.bg{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(59,130,246,0.35), transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(168,85,247,0.30), transparent 45%),
+        radial-gradient(circle at 40% 80%, rgba(34,211,238,0.25), transparent 50%);
+    filter: blur(70px);
+    animation: float 12s ease-in-out infinite alternate;
+    z-index:-1;
+}
+
+@keyframes float{
+    from{transform:translateY(-25px) scale(1);}
+    to{transform:translateY(25px) scale(1.08);}
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:110px 20px 60px;
+}
+
+h1{
+    font-size:3.2rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    max-width:780px;
+    margin:auto;
+    opacity:0.8;
+    line-height:1.6;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 26px;
+    background:linear-gradient(135deg,#3b82f6,#22c55e);
+    color:#06101f;
+    font-weight:700;
+    border-radius:14px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* SECTIONS */
+section{
+    padding:60px 8%;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:14px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    padding:18px;
+    border-radius:14px;
+}
+
+/* FORM */
+form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input, textarea{
+    padding:12px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.1);
+    background:rgba(255,255,255,0.06);
+    color:white;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    opacity:0.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<header>
+    <h1>Сайти для бізнесу</h1>
+
+    <div class="subtitle">
+        Сучасні сайти для майстрів і малого бізнесу.
+    </div>
+
+    <a class="btn" href="https://t.me/gvintokril709">Написати в Telegram</a>
+</header>
+
+<section>
+    <h2>Що ви отримуєте</h2>
+    <div class="grid">
+        <div class="card">Адаптація під телефон</div>
+        <div class="card">Сучасний дизайн</div>
+        <div class="card">Швидкий сайт</div>
+        <div class="card">Telegram зв’язок</div>
+    </div>
+</section>
+
+<section>
+    <h2>Як це працює</h2>
+    <div class="grid">
+        <div class="card">Пишеш в Telegram</div>
+        <div class="card">Обговорюємо</div>
+        <div class="card">Я роблю сайт</div>
+        <div class="card">Отримуєш результат</div>
+    </div>
+</section>
+
+<section>
+    <h2>Залишити відгук</h2>
+
+    <form onsubmit="sendReview(event)">
+        <input id="name" placeholder="Ім'я">
+        <textarea id="msg" rows="4" placeholder="Ваш відгук"></textarea>
+        <input type="submit" value="Надіслати">
+    </form>
+</section>
+
+<footer>
+    © 2026
+</footer>
+
+<script>
+const BOT_TOKEN = "ВСТАВ_СЮДА_TOKEN";
+const CHAT_ID = "ВСТАВ_СЮДА_ID";
+
+function sendReview(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let msg = document.getElementById("msg").value;
+
+    let text = `🆕 Відгук\n👤 ${name}\n💬 ${msg}`;
+
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: text
+        })
+    });
+
+    alert("Дякуємо за відгук!");
+}
+</script>
+
+</body>
+</html>
